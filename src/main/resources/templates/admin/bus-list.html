@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Bus Management</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .card-custom {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+        }
+
+        table {
+            background: white;
+            color: black;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark bg-dark px-4">
+    <span class="navbar-brand">Bus Management</span>
+
+    <div class="ms-auto">
+        <a href="/admin" class="btn btn-light btn-sm">Dashboard</a>
+        <a href="/auth/logout" class="btn btn-danger btn-sm ms-2">Logout</a>
+    </div>
+</nav>
+
+<div class="container mt-4">
+
+    <!-- FORM -->
+    <div class="card-custom mb-4">
+        <h4>Thêm xe</h4>
+
+        <form th:action="@{/admin/bus/create}" method="post" th:object="${busDTO}">
+
+            <input th:field="*{name}" class="form-control mb-2" placeholder="Tên xe">
+            <input th:field="*{licensePlate}" class="form-control mb-2" placeholder="Biển số">
+            <input th:field="*{totalSeats}" class="form-control mb-2" placeholder="Số ghế">
+
+            <select th:field="*{routeId}" class="form-control mb-2">
+                <option th:each="r : ${routes}"
+                        th:value="${r.id}"
+                        th:text="${r.fromProvince.name + ' → ' + r.toProvince.name}">
+                </option>
+            </select>
+
+            <button class="btn btn-warning w-100">Thêm xe</button>
+        </form>
+    </div>
+
+    <!-- TABLE -->
+    <div class="card-custom">
+        <h4>Danh sách xe</h4>
+
+        <table class="table table-bordered mt-3">
+            <tr>
+                <th>ID</th>
+                <th>Tên</th>
+                <th>Biển số</th>
+                <th>Ghế</th>
+                <th>Tuyến</th>
+                <th>Action</th>
+            </tr>
+
+            <tr th:each="b : ${buses}">
+                <td th:text="${b.id}"></td>
+                <td th:text="${b.name}"></td>
+                <td th:text="${b.licensePlate}"></td>
+                <td th:text="${b.totalSeats}"></td>
+                <td th:text="${b.route.fromProvince.name + ' → ' + b.route.toProvince.name}"></td>
+                <td>
+                    <a th:href="@{'/admin/bus/delete/' + ${b.id}}"
+                       class="btn btn-danger btn-sm">Xóa</a>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

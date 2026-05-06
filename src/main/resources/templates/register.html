@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Register</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        }
+
+        .card-custom {
+            border-radius: 20px;
+            backdrop-filter: blur(15px);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            color: white;
+        }
+
+        .form-control {
+            border-radius: 10px;
+            border: none;
+        }
+
+        .btn-custom {
+            border-radius: 10px;
+            background: #ff4b2b;
+            border: none;
+        }
+
+        .btn-custom:hover {
+            background: #ff416c;
+        }
+
+        .link a {
+            color: #ffe600;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container h-100">
+    <div class="row justify-content-center align-items-center h-100">
+
+        <div class="col-md-4">
+
+            <div class="card card-custom p-4">
+
+                <h3 class="text-center mb-4">Register</h3>
+
+                <div th:if="${error}" class="alert alert-danger text-center" th:text="${error}"></div>
+
+                <form th:action="@{/auth/register}" method="post">
+                    <input name="username" class="form-control mb-3" placeholder="Username">
+                    <input name="password" type="password" class="form-control mb-3" placeholder="Password">
+
+                    <button class="btn btn-custom w-100">Register</button>
+                </form>
+
+                <div class="text-center mt-3 link">
+                    Đã có tài khoản?
+                    <a th:href="@{/auth/login}">Đăng nhập</a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
